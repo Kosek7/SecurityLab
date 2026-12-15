@@ -18,6 +18,5 @@ $('passwordForm').addEventListener('submit', event => {
 });
 $('commentForm').addEventListener('submit', event => {
     event.preventDefault();
-    // LIVE 3: replace innerHTML with textContent.
     $('commentResult').innerHTML = $('comment').value;
 });
