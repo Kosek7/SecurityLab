@@ -14,7 +14,8 @@ app.MapGet("/api/search", (string name) =>
     seed.CommandText = "CREATE TABLE users (name TEXT); INSERT INTO users VALUES ('Anna'), ('O''Brien'), ('Jan');";
     seed.ExecuteNonQuery();
     using var cmd = db.CreateCommand();
-    cmd.CommandText = $"SELECT name FROM users WHERE name = '{name}'";
+    cmd.CommandText = "SELECT name FROM users WHERE name = $name";
+    cmd.Parameters.AddWithValue("$name", name);
     using var guard = db.CreateCommand();
     guard.CommandText = "PRAGMA query_only = ON";
     guard.ExecuteNonQuery();
@@ -36,7 +37,7 @@ app.MapPost("/api/password", (PasswordInput input) =>
     if (string.IsNullOrEmpty(input.Password) || input.Password.Length > 128)
         return Results.BadRequest(new { error = "Podaj od 1 do 128 znaków." });
     var hasher = new PasswordHasher<string>();
-    var stored = input.Password;
+    var stored = hasher.HashPassword("demo", input.Password);
     return Results.Ok(new { stored });
 });
 

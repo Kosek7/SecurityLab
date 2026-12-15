@@ -18,5 +18,5 @@ $('passwordForm').addEventListener('submit', event => {
 });
 $('commentForm').addEventListener('submit', event => {
     event.preventDefault();
-    $('commentResult').innerHTML = $('comment').value;
+    $('commentResult').textContent = $('comment').value;
 });
