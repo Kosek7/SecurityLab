@@ -1,21 +1,51 @@
+
 # SecurityLab
-Lokalne laboratorium dydaktyczne. Nie publikować działającej aplikacji w internecie. Dane są fikcyjne, baza SQLite jest odtwarzana w pamięci na każde wyszukiwanie, a hasła nie są zapisywane. To nie jest system uwierzytelniania ani produkcyjna aplikacja.
 
-## Start w Riderze
-1. Zainstaluj .NET 10 SDK, jeśli go nie masz. Sprawdź `dotnet --list-sdks` w terminalu Ridera.
-2. Otwórz `SecurityLab.csproj` jako projekt. W terminalu w katalogu projektu wykonaj `dotnet restore`, potem `dotnet build`.
-3. Wykonaj `dotnet run` i otwórz http://127.0.0.1:5080. Nie udostępniaj portu.
-4. Zatrzymaj Ctrl+C przed zmianami C#, potem uruchom ponownie. Po zmianie JS odśwież przeglądarkę (Ctrl+F5).
+SecurityLab to edukacyjna aplikacja webowa prezentująca wybrane zagadnienia z zakresu bezpieczeństwa aplikacji internetowych i relacyjnych baz danych.
 
-## Demonstracje
-1. SQL: Anna działa; O'Brien powoduje błąd składni. W Program.cs zastąp linię pod LIVE 1 dwoma zakomentowanymi liniami (usuń //). Po restarcie obie nazwy powinny działać. Parametr jest danymi, nie kodem SQL.
-2. Hasła: Demo123! daje jawny tekst. W Program.cs pod LIVE 2 zastąp `var stored = input.Password;` linią z `HashPassword`. Po restarcie dwukrotnie podaj to samo fikcyjne hasło. Skróty powinny się różnić dzięki losowej soli. Weryfikacja w prawdziwej aplikacji: VerifyHashedPassword. To tylko model zapisu, nie faktyczne logowanie.
-3. XSS: `<b>Test</b>` staje się pogrubionym tekstem. To nieszkodliwy dowód interpretacji HTML, a nie wykonania JavaScript. W wwwroot/app.js pod LIVE 3 zamień innerHTML na textContent. Po odświeżeniu znaczniki będą widoczne jako tekst.
+Celem projektu jest przedstawienie mechanizmów powstawania podatności oraz praktycznych metod ich eliminacji z wykorzystaniem współczesnych technologii programistycznych.
 
-## Git
-`git init`, `git add .`, `git commit -m "Initial educational lab"`. Po poprawkach wykonaj `git add .` i `git commit -m "Apply security fixes"`. Zachowaj też kopię katalogu z gotowymi poprawkami jako rezerwę. Możesz utworzyć prywatne repozytorium i wypchnąć kod z Ridera.
+## Zakres projektu
 
-## Źródła
-- https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite/parameters
-- https://learn.microsoft.com/pl-pl/aspnet/core/security/data-protection/consumer-apis/password-hashing?view=aspnetcore-10.0
-- https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent
+- **SQL Injection (SQLi)** – bezpieczeństwo zapytań SQL oraz wykorzystanie zapytań parametryzowanych.
+- **Password Hashing** – bezpieczne przechowywanie haseł z wykorzystaniem PBKDF2 i soli kryptograficznej.
+- **Cross-Site Scripting (XSS)** – bezpieczeństwo przetwarzania i renderowania danych po stronie klienta.
+
+## Technologie
+
+| Technologia | Zastosowanie |
+|---|---|
+| C# / .NET 10 | Logika aplikacji |
+| ASP.NET Core Minimal API | Backend i komunikacja HTTP |
+| JavaScript | Logika warstwy klienckiej |
+| HTML5 / CSS3 | Interfejs użytkownika |
+| SQLite | Relacyjna baza danych |
+| Git | Kontrola wersji |
+
+## Architektura
+
+Aplikacja wykorzystuje architekturę klient–serwer. Warstwa kliencka komunikuje się z backendem za pomocą HTTP i formatu JSON. Dane demonstracyjne przechowywane są w bazie SQLite tworzonej w pamięci operacyjnej.
+
+## Gałęzie repozytorium
+
+- `master` – wersja demonstracyjna zawierająca celowo wprowadzone problemy bezpieczeństwa.
+- `secure` – wersja zawierająca implementację omawianych zabezpieczeń.
+
+## Uruchomienie
+
+Wymagania: .NET 10 SDK.
+
+```bash
+dotnet restore
+dotnet run
+```
+
+Aplikacja dostępna jest pod adresem:
+
+http://127.0.0.1:5080
+
+## Charakter projektu
+
+Projekt został przygotowany w ramach przedmiotu Inżynieria oprogramowania i baz danych na kierunku Informatyka.
+
+Aplikacja ma charakter wyłącznie edukacyjny, wykorzystuje fikcyjne dane i jest przeznaczona do uruchamiania w lokalnym środowisku. Nie jest przeznaczona do wdrożenia produkcyjnego.
